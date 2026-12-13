@@ -1,0 +1,17 @@
+# Display name of the workflow in the GitHub Actions tab
+name: Print File Content CI/CD
+# Events that trigger this workflow (any push or pull request)
+on: [push, pull_request]
+jobs:
+    # Define a single job named 'print-file'
+    print-file:
+    # Provision a clean, latest Ubuntu Linux virtual machine
+    runs-on: ubuntu-latest
+    steps:
+    # Step 1: Clone the repository code into the runner VM
+    - name: Checkout repository code
+    uses: actions/checkout@v4
+    # Step 2: Run a shell command to print hello
+    
+    - name: Print hello_world.txt content
+    run: cat hello_world.txt
